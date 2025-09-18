@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хто зверху - Гра</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Хто зверху</h1>
+            <div class="round-info">
+                <span id="current-round">Раунд 1 з 8</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Екран початку гри -->
+            <div id="start-screen" class="screen active">
+                <h2>Ласкаво просимо до гри "Хто зверху"</h2>
+                <div class="teams-setup">
+                    <div class="team-input">
+                        <label for="team1-name">Назва команди 1:</label>
+                        <input type="text" id="team1-name" placeholder="Команда 1" value="Дівчата">
+                    </div>
+                    <div class="team-input">
+                        <label for="team2-name">Назва команди 2:</label>
+                        <input type="text" id="team2-name" placeholder="Команда 2" value="Хлопці">
+                    </div>
+                </div>
+                <button id="start-game-btn" class="btn btn-primary">Почати гру</button>
+            </div>
+
+            <!-- Екран початку раунду -->
+            <div id="round-start-screen" class="screen">
+                <h2 id="round-start-title">Раунд 1</h2>
+                <div class="round-info-card">
+                    <h3 id="round-start-subtitle"></h3>
+                    <p id="round-start-description"></p>
+                    <div class="points-info">
+                        <span>Очки за перемогу: </span>
+                        <span id="round-start-points" class="points-highlight">5000</span>
+                    </div>
+                </div>
+                <button id="start-round-btn" class="btn btn-primary">Почати раунд</button>
+            </div>
+
+            <!-- Екран таймера -->
+            <div id="timer-screen" class="screen">
+                <h2 id="timer-round-title">Раунд 1</h2>
+                <div class="timer-container">
+                    <div class="timer-display" id="timer-display">3:00</div>
+                    <div class="timer-text">Час на виконання завдання</div>
+                    <div class="timer-controls">
+                        <button id="pause-timer-btn" class="btn btn-secondary">Пауза</button>
+                        <button id="restart-timer-btn" class="btn btn-secondary" style="display: none;">Перезапустити</button>
+                        <button id="skip-timer-btn" class="btn btn-secondary">Пропустити час</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Екран вибору переможця раунду -->
+            <div id="round-screen" class="screen">
+                <h2 id="round-title">Раунд 1</h2>
+                <div class="round-info-card">
+                    <h3 id="round-subtitle"></h3>
+                    <p id="round-description"></p>
+                    <div class="points-info">
+                        <span>Очки за перемогу: </span>
+                        <span id="round-points" class="points-highlight">5000</span>
+                    </div>
+                </div>
+                <p>Оберіть команду, яка виграла цей раунд:</p>
+                <div class="team-buttons">
+                    <button id="team1-win" class="btn btn-team team1">Команда 1</button>
+                    <button id="team2-win" class="btn btn-team team2">Команда 2</button>
+                </div>
+            </div>
+
+            <!-- Екран бонусного питання -->
+            <div id="bonus-screen" class="screen">
+                <h2>Бонусне питання</h2>
+                <div id="bonus-question" class="question-card">
+                    <p id="question-text"></p>
+                </div>
+                <div class="answer-input">
+                    <label for="team-answer">Ваша відповідь (від 1 до 100%):</label>
+                    <input type="number" id="team-answer" min="1" max="100" placeholder="Введіть число">
+                    <button id="submit-answer" class="btn btn-primary">Відповісти</button>
+                </div>
+            </div>
+
+            <!-- Екран анімації результату -->
+            <div id="animation-screen" class="screen">
+                <h2>Результат бонусного питання</h2>
+                <div class="animation-container">
+                    <div class="scale">
+                        <div class="scale-line"></div>
+                        <div class="correct-range" id="correct-range">
+                            <span class="range-label" id="range-label"></span>
+                        </div>
+                        <div class="user-answer" id="user-answer">
+                            <span class="answer-label" id="answer-label"></span>
+                        </div>
+                        <div class="scale-numbers">
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    <div class="result-text" id="result-text"></div>
+                    <button id="next-round-btn" class="btn btn-primary">Наступний раунд</button>
+                </div>
+            </div>
+
+            <!-- Екран фінальних результатів -->
+            <div id="final-screen" class="screen">
+                <h2>Фінальні результати</h2>
+                <div class="final-scores">
+                    <div class="team-final-score">
+                        <h3 id="final-team1-name">Команда 1</h3>
+                        <div class="score" id="final-team1-score">0</div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team-final-score">
+                        <h3 id="final-team2-name">Команда 2</h3>
+                        <div class="score" id="final-team2-score">0</div>
+                    </div>
+                </div>
+                <div class="winner" id="winner-announcement"></div>
+                <button id="restart-game" class="btn btn-primary">Грати знову</button>
+            </div>
+        </main>
+
+        <!-- Панель очок -->
+        <div class="scoreboard">
+            <div class="scoreboard-title">РАХУНОК</div>
+            <div class="team-score">
+                <span id="team1-name-display">Команда 1</span>
+                <span id="team1-score">0</span>
+            </div>
+            <div class="team-score">
+                <span id="team2-name-display">Команда 2</span>
+                <span id="team2-score">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
